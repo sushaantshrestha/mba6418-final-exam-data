@@ -79,7 +79,10 @@ def load_model(model_dir: str):
     tokenizer = AutoTokenizer.from_pretrained(base_id)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    tokenizer.padding_side = "left"
+    # Keep RIGHT padding: answer position = attention_mask.sum() - 1 (last real
+    # token). Left padding would shift real tokens and break that indexing when
+    # batching — the notebook's in-memory scorer uses the same right-pad rule.
+    tokenizer.padding_side = "right"
 
     print(f"[predict] loading adapter from {model_dir}", flush=True)
     model = PeftModel.from_pretrained(model, model_dir)

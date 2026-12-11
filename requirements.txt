@@ -1,0 +1,11 @@
+# Python version used: 3.13.18 (recorded in submission.ipynb setup section)
+torch==2.14.1
+transformers==5.17.0
+accelerate==1.16.0
+peft==0.22.0
+bitsandbytes==0.50.2
+datasets==4.8.5
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.10.0
+unsloth==2026.12.5
